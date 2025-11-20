@@ -26,7 +26,10 @@ module EF_SPI_WB #(
     parameter CDW = 8,
     FAW = 4
 ) (
-
+    `ifdef USE_POWER_PINS 
+    inout   wire        vpwr,
+    inout   wire        vgnd,
+    `endif // USE_POWER_PINS
     input  wire         clk_i,
     input  wire         rst_i,
     input  wire [ 31:0] adr_i,
@@ -66,7 +69,10 @@ module EF_SPI_WB #(
 
   wire clk_gated_en = GCLK_REG[0];
   ef_util_gating_cell clk_gate_cell (
-
+      `ifdef USE_POWER_PINS 
+      .vpwr(vpwr),
+      .vgnd(vgnd),
+      `endif // USE_POWER_PINS
       // USE_POWER_PINS
       .clk(clk_i),
       .clk_en(clk_gated_en),
